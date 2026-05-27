@@ -10,7 +10,7 @@ The cleanest no-extension product is a native macOS capture path:
 
 1. ScreenCaptureKit captures Chrome/system audio with macOS permission.
 2. `gpt-realtime-translate` performs live speech translation.
-3. `gpt-realtime-whisper` provides the optional source transcript.
+3. Realtime Translation transcript events provide translated subtitle deltas and optional source transcript deltas.
 4. A floating overlay displays subtitles above YouTube, including full-screen spaces.
 
 This avoids another browser extension, keeps your OpenAI API key in Keychain, and works beyond YouTube once macOS audio capture is allowed.

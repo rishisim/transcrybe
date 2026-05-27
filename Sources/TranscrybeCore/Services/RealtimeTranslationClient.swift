@@ -36,14 +36,6 @@ public actor RealtimeTranslationClient {
             "type": "session.update",
             "session": [
                 "audio": [
-                    "input": [
-                        "transcription": [
-                            "model": "gpt-realtime-whisper",
-                        ],
-                        "noise_reduction": [
-                            "type": "near_field",
-                        ],
-                    ],
                     "output": [
                         "language": targetLanguage,
                     ],
