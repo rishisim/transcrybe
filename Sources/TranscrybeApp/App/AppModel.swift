@@ -19,7 +19,6 @@ final class AppModel: ObservableObject {
 
     init() {
         refreshSavedKeyState()
-        overlayWindow.show(model: self)
     }
 
     func refreshSavedKeyState() {
@@ -110,6 +109,10 @@ final class AppModel: ObservableObject {
         if !keepMessage {
             status = .stopped
             message = "Translation stopped."
+            subtitleText = ""
+            overlayWindow.hide()
+        } else if case .failed = status {
+            overlayWindow.show(model: self)
         }
     }
 
@@ -136,6 +139,7 @@ final class AppModel: ObservableObject {
             scheduleSubtitleClear()
         case .error(let error):
             status = .failed(error)
+            overlayWindow.show(model: self)
         }
     }
 

@@ -6,7 +6,11 @@ struct TranscrybeApp: App {
     @StateObject private var model = AppModel()
 
     var body: some Scene {
-        WindowGroup("Transcrybe") {
+        MenuBarExtra("Transcrybe", systemImage: "captions.bubble") {
+            MenuBarView(model: model)
+        }
+
+        Window("Transcrybe", id: "settings") {
             ContentView(model: model)
                 .frame(minWidth: 720, minHeight: 560)
         }

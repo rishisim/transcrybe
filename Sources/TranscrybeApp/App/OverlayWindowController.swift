@@ -37,4 +37,8 @@ final class OverlayWindowController {
 
         self.window = window
     }
+
+    func hide() {
+        window?.orderOut(nil)
+    }
 }

@@ -1,6 +1,6 @@
 # Transcrybe
 
-Transcrybe is a lightweight free macOS app for live YouTube subtitle translation without installing a Chrome extension.
+Transcrybe is a lightweight free menu bar macOS app for live YouTube subtitle translation without installing a Chrome extension.
 
 It captures Chrome or system audio with ScreenCaptureKit, streams 24 kHz PCM16 audio to OpenAI's Realtime Translation WebSocket, and renders translated captions in a floating macOS overlay.
 
@@ -50,13 +50,25 @@ On first translation start, macOS may prompt for Screen & System Audio Recording
 
 ## Usage
 
-1. Launch Transcrybe.
-2. Save your OpenAI API key.
+1. Launch Transcrybe from the menu bar.
+2. Open `Settings...` and save your OpenAI API key.
 3. Open a YouTube video in Chrome.
-4. Choose the output language.
-5. Press `Start`.
+4. Choose the output language from the menu bar.
+5. Press `Start` from the menu bar.
 
 Transcrybe prefers Chrome audio when Chrome is running. If Chrome is not found, it falls back to system audio capture.
+
+The floating subtitle overlay is hidden while idle. It only appears while translation is starting, actively listening, or reporting an error.
+
+## Downloaded Builds
+
+Release builds are signed locally but not notarized. If macOS blocks a downloaded zip, right-click the app and choose `Open`. If Finder still reports the app as damaged, remove the quarantine flag:
+
+```sh
+xattr -dr com.apple.quarantine ~/Downloads/Transcrybe.app
+```
+
+Building from source with `./script/build_and_run.sh` avoids browser download quarantine.
 
 ## Validation
 

@@ -6,12 +6,14 @@ struct SubtitleOverlayView: View {
 
     var body: some View {
         VStack(spacing: 8) {
-            Text(statusText)
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(.white.opacity(0.88))
-                .padding(.horizontal, 10)
-                .padding(.vertical, 5)
-                .background(statusColor.opacity(0.78), in: RoundedRectangle(cornerRadius: 6, style: .continuous))
+            if showsStatus {
+                Text(statusText)
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.white.opacity(0.88))
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 5)
+                    .background(statusColor.opacity(0.78), in: RoundedRectangle(cornerRadius: 6, style: .continuous))
+            }
 
             if !model.subtitleText.isEmpty {
                 Text(model.subtitleText)
@@ -28,6 +30,15 @@ struct SubtitleOverlayView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
         .padding(10)
+    }
+
+    private var showsStatus: Bool {
+        switch model.status {
+        case .starting, .listening, .failed:
+            true
+        case .idle, .stopped:
+            false
+        }
     }
 
     private var statusText: String {
